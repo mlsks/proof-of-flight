@@ -591,7 +591,7 @@ input {
 .orbital-frame {
   display: flex;
   flex-direction: column;
-  min-height: 350px;
+  min-height: 410px;
   overflow: hidden;
 }
 
@@ -600,26 +600,78 @@ input {
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.65rem 0.9rem;
+  padding: 0.55rem 0.85rem;
   border-bottom: 1px solid var(--rule-hairline);
+  background: var(--surface-inset);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
 
+.orbital-bar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.orbital-bar-title {
+  color: var(--ink-primary);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.orbital-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.btn-xs {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.64rem;
+}
+
 .orbital-canvas-wrap {
   position: relative;
   flex: 1;
-  min-height: 290px;
-  background: var(--surface-inset);
+  min-height: 315px;
+  background: var(--surface-plate);
 }
 
 .orbital-canvas-wrap canvas {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.orbital-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border-top: 1px solid var(--rule-hairline);
+  background: var(--surface-inset);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.orbital-footer strong {
+  color: var(--ink-primary);
+}
+
+.orbital-footer strong.tel-signal {
+  color: var(--signal-text);
 }
 
 /* ==========================================================================

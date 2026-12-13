@@ -401,10 +401,7 @@
       '<div><div class="stat-val">100%</div><div class="stat-lbl">HTML · CSS · JS Pur</div></div>' +
       '</div>' +
       '</div>' +
-      '<div class="lab-plate orbital-frame">' +
-      '<div class="orbital-bar"><span>GYROSCOPE ORBITAL // CANVAS 2D</span><span id="hero-telemetry">1.00 G // CALIBRÉ</span></div>' +
-      '<div class="orbital-canvas-wrap"><canvas id="orbital-hero-canvas" aria-label="Gyroscope orbital interactif"></canvas></div>' +
-      '</div>' +
+      HERO.renderHTML() +
       '</section>' +
       '<section class="section-block">' +
       '<div class="section-bar">' +
@@ -450,10 +447,10 @@
       '</div>' +
       '</section>';
 
-    cleanupHero = HERO.mount(
-      document.getElementById('orbital-hero-canvas'),
-      document.getElementById('hero-telemetry'),
-    );
+    cleanupHero = HERO.mount({
+      onClick: clickSound,
+      onToggleZeroG: toggleZeroG,
+    });
     PREVIEWS.mountPlatePreviews(appEl, clickSound);
     bindSimulatorEvents();
   }
@@ -1601,7 +1598,7 @@
 
   var btnZeroG = document.getElementById('btn-zerog');
   var zeroGLabel = document.getElementById('zerog-label');
-  btnZeroG.addEventListener('click', function () {
+  function toggleZeroG() {
     clickSound('switch');
     state.zeroG = !state.zeroG;
     document.documentElement.dataset.zeroG = state.zeroG ? 'true' : 'false';
@@ -1609,7 +1606,8 @@
     btnZeroG.setAttribute('aria-pressed', state.zeroG ? 'true' : 'false');
     zeroGLabel.textContent = state.zeroG ? '0.00 G' : '1.00 G';
     showToast(state.zeroG ? 'MICROGRAVITÉ 0.00 G ACTIVÉE' : 'GRAVITÉ NOMINALE 1.00 G');
-  });
+  }
+  btnZeroG.addEventListener('click', toggleZeroG);
 
   var btnAudio = document.getElementById('btn-audio');
   var audioLabel = document.getElementById('audio-label');
