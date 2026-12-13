@@ -1331,7 +1331,7 @@
       '</div>' +
       '<div class="lab-plate plate-pad">' +
       '<div class="eyebrow" style="margin-bottom:0.75rem;">10 CHAPITRES SYNCHRONISÉS</div>' +
-      '<div style="display:flex;flex-direction:column;gap:0.45rem;max-height:430px;overflow-y:auto;" class="mono-scroll">' +
+      '<div style="display:flex;flex-direction:column;gap:0.45rem;max-height:430px;overflow-y:auto;overflow-x:hidden;" class="mono-scroll">' +
       chaptersHtml +
       '</div>' +
       '</div>' +
