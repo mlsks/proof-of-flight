@@ -25,7 +25,7 @@ window.POF_CONFIG = {
     posterSrc: 'assets/premier-vol-poster.jpg',
     thumbnailSrc: 'assets/youtube-thumbnail.jpg',
     // 👇 Renseignez votre ID YouTube ici dès que le clip est en ligne :
-    youtubeId: '',
+    youtubeId: 'em1uHpl-RoU',
   },
   creator: {
     label: 'CURATION PAR',
